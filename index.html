@@ -71,4 +71,22 @@ function change(n,d){cart[n]+=d;if(cart[n]<=0)delete cart[n];update();document.g
 function openCart(){document.getElementById('drawer').classList.add('open');update()}function closeCart(){document.getElementById('drawer').classList.remove('open')}
 function sendOrder(){if(!Object.keys(cart).length){alert('Adicione um produto primeiro!');return}let msg='Olá! Quero fazer um pedido no Geek Bunker Burger:\n'+Object.entries(cart).map(([n,q])=>q+'x '+n).join('\n')+'\nTotal parcial: '+document.getElementById('total').textContent+'\nTaxa de entrega a confirmar.';location.href='https://wa.me/5585994376332?text='+encodeURIComponent(msg)}
 render();update();
+async function loadManagedPhotos(){
+  try{
+    const response=await fetch('https://geek-bunker-burger.hatchable.site/api/catalog');
+    if(!response.ok)return;
+    const data=await response.json();
+    (data.products||[]).forEach(item=>{
+      if(!item.image_url)return;
+      document.querySelectorAll('#products .item').forEach(card=>{
+        const title=card.querySelector('h3');
+        if(title&&title.textContent.trim().toLowerCase()===String(item.name).trim().toLowerCase()){
+          const img=card.querySelector('.food img');
+          if(img)img.src=item.image_url;
+        }
+      });
+    });
+  }catch(e){console.info('Painel de fotos indisponível no momento.')}
+}
+loadManagedPhotos();
 </script></body></html>
