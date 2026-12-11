@@ -62,44 +62,70 @@ const products=[
 {name:"Combo batata + refri lata",cat:"Entradas",price:13.9,desc:"Adicional oficial do cardápio."}
 ];
 let cart={};const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-function photoFor(p){const pics=["https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=900&q=85"];return pics[products.indexOf(p)%pics.length]}
-function render(cat='Todos'){document.getElementById('products').innerHTML=products.filter(p=>cat==='Todos'||p.cat===cat).map((p,i)=>'<article class="item"><div class="food"><img loading="lazy" alt="Hambúrguer '+p.name+'" src="'+photoFor(p)+'"></div><h3>'+p.name+'</h3><p>'+p.desc+'</p><div class="price-row"><span class="price">'+money(p.price)+'</span><button class="add" onclick="add(\''+p.name.replace(/'/g,"\\'")+'\')">+ ADICIONAR</button></div></article>').join('')}
+function photoFor(p){const pics=["https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=900&q=85"];return p.image_url||pics[Math.max(0,products.indexOf(p))%pics.length]}
+function render(cat='Todos'){document.getElementById('products').innerHTML=products.filter(p=>cat==='Todos'||p.cat===cat).map((p,i)=>'<article class="item"><div class="food"><img loading="lazy" alt="Hambúrguer '+p.name+'" src="'+photoFor(p)+'"></div><h3>'+p.name+'</h3><p>'+p.desc+'</p><div class="price-row"><span class="price">'+money(p.promo_price||p.price)+'</span><button class="add" onclick="add(\''+p.name.replace(/'/g,"\\'")+'\')">+ ADICIONAR</button></div></article>').join('')}
 function filter(c,b){document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');render(c)}
 function add(n){cart[n]=(cart[n]||0)+1;update();document.getElementById('count').textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
-function update(){let lines=document.getElementById('lines'),sum=0;lines.innerHTML=Object.entries(cart).map(([n,q])=>{let p=products.find(x=>x.name===n),s=p.price*q;sum+=s;return '<div class="cartline"><div><b>'+n+'</b><br><span class="muted">'+money(p.price)+'</span></div><div class="qty"><button onclick="change(\''+n+'\',-1)">−</button> '+q+' <button onclick="change(\''+n+'\',1)">+</button></div></div>'}).join('')||'<p class="muted">Seu carrinho está vazio.</p>';document.getElementById('total').textContent=money(sum)}
+function update(){let lines=document.getElementById('lines'),sum=0;lines.innerHTML=Object.entries(cart).map(([n,q])=>{let p=products.find(x=>x.name===n),unit=Number(p.promo_price||p.price||0),s=unit*q;sum+=s;return '<div class="cartline"><div><b>'+n+'</b><br><span class="muted">'+money(unit)+'</span></div><div class="qty"><button onclick="change(\''+n+'\',-1)">−</button> '+q+' <button onclick="change(\''+n+'\',1)">+</button></div></div>'}).join('')||'<p class="muted">Seu carrinho está vazio.</p>';document.getElementById('total').textContent=money(sum)}
 function change(n,d){cart[n]+=d;if(cart[n]<=0)delete cart[n];update();document.getElementById('count').textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
 function openCart(){document.getElementById('drawer').classList.add('open');update()}function closeCart(){document.getElementById('drawer').classList.remove('open')}
-function sendOrder(){if(!Object.keys(cart).length){alert('Adicione um produto primeiro!');return}let msg='Olá! Quero fazer um pedido no Geek Bunker Burger:\n'+Object.entries(cart).map(([n,q])=>q+'x '+n).join('\n')+'\nTotal parcial: '+document.getElementById('total').textContent+'\nTaxa de entrega a confirmar.';location.href='https://wa.me/5585994376332?text='+encodeURIComponent(msg)}
+function sendOrder(){if(!Object.keys(cart).length){alert('Adicione um produto primeiro!');return}let msg='Olá! Quero fazer um pedido no Geek Bunker Burger:\n'+Object.entries(cart).map(([n,q])=>q+'x '+n).join('\n')+'\nTotal parcial: '+document.getElementById('total').textContent+'\nTaxa de entrega a confirmar.';location.href='https://wa.me/'+(window.GBB_WHATSAPP||'5585994376332')+'?text='+encodeURIComponent(msg)}
 render();update();
 async function loadManagedPhotos(){
-  try{
-    const response=await fetch('https://geek-bunker-burger.hatchable.site/api/catalog');
-    if(!response.ok)return;
-    const data=await response.json();
-    (data.products||[]).forEach(item=>{
-      if(!item.image_url)return;
-      document.querySelectorAll('#products .item').forEach(card=>{
-        const title=card.querySelector('h3');
-        if(title&&title.textContent.trim().toLowerCase()===String(item.name).trim().toLowerCase()){
-          const img=card.querySelector('.food img');
-          if(img)img.src=item.image_url;
-        }
-      });
-    });
-  }catch(e){console.info('Painel de fotos indisponível no momento.')}
+ try{
+  const response=await fetch('https://geek-bunker-burger.hatchable.site/api/catalog');
+  if(!response.ok)return;
+  const data=await response.json();
+  if(!Array.isArray(data.products)||!data.products.length)return;
+  const previous=products.slice();
+  products.length=0;
+  data.products.forEach(item=>{
+   const old=previous.find(p=>p.name.trim().toLowerCase()===String(item.name).trim().toLowerCase())||{};
+   const priceText=String(item.price||old.price||0).replace(',','.');
+   const promoText=String(item.promo_price||'').replace(',','.');
+   products.push({id:item.id,name:item.name,cat:item.category||old.cat||'Burgers',price:Number(priceText)||old.price||0,promo_price:Number(promoText)||0,desc:item.description||old.desc||'',image_url:item.image_url||'',featured:!!item.featured});
+  });
+  const rail=document.querySelector('.filters');
+  rail.innerHTML='';
+  ['Todos',...new Set(products.map(p=>p.cat))].forEach((cat,index)=>{
+   const button=document.createElement('button');
+   button.className='filter'+(index===0?' active':'');
+   button.textContent=cat;
+   button.onclick=()=>filter(cat,button);
+   rail.append(button);
+  });
+  render('Todos');
+  update();
+ }catch(e){console.info('Catálogo do painel indisponível no momento.')}
 }
 loadManagedPhotos();
 async function loadManagedBranding(){
-  try{
-    const response=await fetch('https://geek-bunker-burger.hatchable.site/api/site-settings');
-    if(!response.ok)return;
-    const data=await response.json();
-    const logo=data.settings&&data.settings.logo;
-    if(logo){
-      const img=document.getElementById('site-brand-logo');
-      if(img){img.src=logo;img.hidden=false;}
-    }
-  }catch(e){console.info('Logo personalizada indisponível no momento.')}
+ try{
+  const response=await fetch('https://geek-bunker-burger.hatchable.site/api/site-settings');
+  if(!response.ok)return;
+  const data=await response.json(),s=data.settings||{};
+  const logo=document.getElementById('site-brand-logo');
+  if(s.logo&&logo){logo.src=s.logo;logo.hidden=false;}
+  if(s.banner){
+   const hero=document.querySelector('.hero-pro'),video=hero&&hero.querySelector('.hero-video');
+   if(hero){hero.style.backgroundImage='url("'+s.banner+'")';hero.style.backgroundSize='cover';hero.style.backgroundPosition='center';}
+   if(video)video.style.display='none';
+  }
+  if(s.favicon){let icon=document.querySelector('link[rel="icon"]');if(!icon){icon=document.createElement('link');icon.rel='icon';document.head.append(icon);}icon.href=s.favicon;}
+  if(s.hero_kicker){const el=document.querySelector('.hero-kicker');if(el)el.textContent=s.hero_kicker;}
+  const title=document.querySelector('.hero-pro h1');
+  if(title&&s.hero_title_line1&&title.firstChild)title.firstChild.textContent=s.hero_title_line1;
+  if(title&&s.hero_title_line2&&title.querySelector('em'))title.querySelector('em').textContent=s.hero_title_line2;
+  if(s.hero_subtitle){const el=document.querySelector('.hero-pro .hero-inner p');if(el)el.textContent=s.hero_subtitle;}
+  if(s.combo_title){const el=document.querySelector('.promo strong');if(el)el.textContent=s.combo_title;}
+  if(s.combo_description){const el=document.querySelector('.promo > div > div:last-child');if(el)el.textContent=s.combo_description;}
+  if(s.address){const el=document.querySelector('#local p');if(el)el.textContent=s.address;}
+  if(s.hours){const el=document.querySelector('#local p.muted');if(el)el.textContent=s.hours;}
+  if(s.whatsapp){
+   window.GBB_WHATSAPP=s.whatsapp.replace(/\D/g,'');
+   document.querySelectorAll('a[href*="wa.me/"]').forEach(a=>a.href='https://wa.me/'+window.GBB_WHATSAPP);
+  }
+ }catch(e){console.info('Configurações personalizadas indisponíveis no momento.')}
 }
 loadManagedBranding();
 </script></body></html>
