@@ -34,8 +34,8 @@ body{background:#080808;color:#f7f7f7}.top{background:rgba(8,8,8,.95);border-col
 .drawer-box{background:#121212}.qty button{background:#333;color:#fff}.total{color:#fff}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.food{height:155px}.hero-pro{min-height:690px;background-position:60% center}.hero-pro .hero-video{object-position:60% center}.hero-shade{background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.3)),linear-gradient(0deg,rgba(0,0,0,.72),transparent 65%)}}
 @media(max-width:480px){.grid{grid-template-columns:1fr}.food{height:220px}.hero-pro{min-height:680px}.hero-pro .hero-inner{padding:70px 18px}}
-</style></head><body>
-<header class="top"><nav><a class="logo" href="#">GEEK <span>BUNKER</span> BURGER</a><div class="links"><a href="#menu">Cardápio</a><a href="#experiencia">Experiência</a><a href="#local">Localização</a></div><button class="cart" onclick="openCart()">🛒 Carrinho <b id="count">0</b></button></nav></header>
+ .brand-stack{display:flex;flex-direction:column;align-items:flex-start;gap:7px;text-decoration:none}.site-brand-logo{display:block;width:auto;max-width:155px;height:48px;object-fit:contain;object-position:left center;border-radius:6px}.site-brand-logo[hidden]{display:none}@media(max-width:760px){.site-brand-logo{max-width:118px;height:38px}.brand-stack{gap:5px}}\n</style></head><body>
+<header class="top"><nav><a class="logo brand-stack" href="#"><span class="brand-name">GEEK <span>BUNKER</span> BURGER</span><img id="site-brand-logo" class="site-brand-logo" alt="Logo Geek Bunker Burger" hidden></a><div class="links"><a href="#menu">Cardápio</a><a href="#experiencia">Experiência</a><a href="#local">Localização</a></div><button class="cart" onclick="openCart()">🛒 Carrinho <b id="count">0</b></button></nav></header>
 <main><section class="hero hero-pro"><video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1800&q=85"><source src="assets/banner.mp4" type="video/mp4">Seu navegador não reproduz vídeo.</video><div class="hero-shade"></div><div class="hero-inner"><div class="eyebrow">PARQUELÂNDIA · FORTALEZA</div><div class="hero-kicker">O SABOR SAIU DO MODO FÁCIL</div><h1>YOUR BURGER.<br><em>YOUR UNIVERSE.</em></h1><p>Hambúrgueres artesanais, atitude geek e uma experiência feita para sair do comum.</p><div class="hero-actions"><a class="primary" href="#menu">EXPLORAR CARDÁPIO <span>↗</span></a><a class="ghost-cta" href="https://wa.me/5585994376332" target="_blank" rel="noopener">PEDIR PELO WHATSAPP</a></div><div class="hero-note"><span class="live-dot"></span> ARTESANAL • PARQUELÂNDIA • FORTALEZA</div></div><div class="hero-index">GBB <b>01</b> / 03</div></section>
 <section class="section" id="menu"><div class="section-head"><div><div class="eyebrow">ESCOLHA SUA MISSÃO</div><h2>Cardápio <span style="color:var(--green)">Bunker</span></h2><p class="muted">Uma primeira seleção da página recebida. O restante será completado com a próxima foto.</p></div></div><div class="filters"><button class="filter active" onclick="filter('Todos',this)">Todos</button><button class="filter" onclick="filter('Entradas',this)">Entradas</button><button class="filter" onclick="filter('Burgers',this)">Burgers</button><button class="filter" onclick="filter('Smash',this)">Smash</button><button class="filter" onclick="filter('Vegetarianos',this)">Vegetarianos</button></div><div class="grid" id="products"></div><p class="muted" style="font-size:12px;margin-top:18px">Cardápio parcial: alguns valores na foto estão pequenos e precisam de confirmação. Não incluí preços ilegíveis.</p></section>
 <section class="section"><div class="promo"><div><div class="eyebrow" style="color:#26320c">UPGRADE DO SEU PEDIDO</div><strong>Combo + R$ 13,90</strong><div>Adicione batata + refri lata ao burger.</div></div><div style="font-size:48px">🍟🥤</div></div></section>
@@ -89,4 +89,17 @@ async function loadManagedPhotos(){
   }catch(e){console.info('Painel de fotos indisponível no momento.')}
 }
 loadManagedPhotos();
+async function loadManagedBranding(){
+  try{
+    const response=await fetch('https://geek-bunker-burger.hatchable.site/api/site-settings');
+    if(!response.ok)return;
+    const data=await response.json();
+    const logo=data.settings&&data.settings.logo;
+    if(logo){
+      const img=document.getElementById('site-brand-logo');
+      if(img){img.src=logo;img.hidden=false;}
+    }
+  }catch(e){console.info('Logo personalizada indisponível no momento.')}
+}
+loadManagedBranding();
 </script></body></html>
