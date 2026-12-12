@@ -94,10 +94,11 @@ button,.filter,.add,.checkout,.cart,.qty button{overflow:hidden}
 .page-top{padding-bottom:12px;border-bottom:1px solid #b8b1a5}
 .page-top b{font-variant-numeric:tabular-nums}
 .page-photo{flex:1;min-height:0;margin:14px 0;background-repeat:no-repeat;background-size:200% 100%;background-color:#ded8cc;border-radius:8px;box-shadow:inset 0 0 0 1px #0002}
-.page-photo.burgers{background-image:url('/assets/menu-entradas-burgers-web.jpg')}
-.page-photo.desserts{background-image:url('/assets/menu-bebidas-sobremesas-web.jpg')}
-.page-photo.left{background-position:left center}
-.page-photo.right{background-position:right center}
+.page-photo{background-size:100% 100%;background-position:center;background-repeat:no-repeat}
+.page-photo.burgers.left{background-image:url('/assets/burgers-1.jpg')}
+.page-photo.burgers.right{background-image:url('/assets/burgers-2.jpg')}
+.page-photo.desserts.left{background-image:url('/assets/desserts-1.jpg')}
+.page-photo.desserts.right{background-image:url('/assets/desserts-2.jpg')}
 .page-bottom{padding-top:12px;border-top:1px solid #b8b1a5;flex-wrap:wrap}
 .page-bottom strong{font-size:clamp(11px,2vw,15px)}
 .page-bottom span{font-size:9px;color:#68645d}
@@ -108,7 +109,7 @@ button,.filter,.add,.checkout,.cart,.qty button{overflow:hidden}
 .book-hint{text-align:center;color:#999;font-size:12px;margin-top:12px}
 @media(max-width:600px){.menu-book{height:clamp(390px,112vw,560px);width:100%}.book-page{padding:10px}.page-photo{margin:10px 0}.page-top,.page-bottom{font-size:9px}.book-arrow{width:44px;height:44px}}
 </style></head><body>
-<header class="top"><nav><a class="logo brand-stack" href="#"><span class="brand-name">GEEK <span>BUNKER</span> BURGER</span><img id="site-brand-logo" class="site-brand-logo" alt="Logo Geek Bunker Burger" hidden></a><div class="links"><a href="#menu">Cardápio</a><a href="#experiencia">Experiência</a><a href="#local">Localização</a></div><button class="cart bag-cart" onclick="openCart()" aria-label="Abrir iFood Bag"><svg class="bag-icon" viewBox="0 0 52 52" aria-hidden="true"><path d="M13 16h26l3 31H10l3-31Z" fill="#EA1D2C"/><path d="M19 17v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#EA1D2C" stroke-width="4" stroke-linecap="round"/><path d="M17 25h18v13H17z" rx="3" fill="#fff"/><text x="26" y="34" text-anchor="middle" font-size="8" font-weight="900" fill="#EA1D2C">iFood</text></svg><span>iFood Bag</span><b id="count">0</b></button></nav></header>
+<header class="top"><nav><a class="logo brand-stack" href="#"><span class="brand-name">GEEK <span>BUNKER</span> BURGER</span><img id="site-brand-logo" class="site-brand-logo" alt="Logo Geek Bunker Burger" hidden></a><div class="links"><a href="#menu">Cardápio</a><a href="#experiencia">Experiência</a><a href="#local">Localização</a></div><button class="cart bag-cart" onclick="openCart()" aria-label="Abrir iFood Bag"><img class="bag-icon" src="/assets/ifood-bag.jpg" alt="Bag oficial do iFood"><span>iFood Bag</span><b id="count">0</b></button></nav></header>
 <main><section class="hero hero-pro"><video class="hero-video" autoplay muted loop playsinline preload="auto" webkit-playsinline poster="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1800&q=85"><source src="assets/banner.mp4" type="video/mp4">Seu navegador não reproduz vídeo.</video><div class="hero-shade"></div><div class="hero-inner"><div class="eyebrow">PARQUELÂNDIA · FORTALEZA</div><div class="hero-kicker">O SABOR SAIU DO MODO FÁCIL</div><h1>YOUR BURGER.<br><em>YOUR UNIVERSE.</em></h1><p>Hambúrgueres artesanais, atitude geek e uma experiência feita para sair do comum.</p><div class="hero-actions"><a class="primary" href="#menu">EXPLORAR CARDÁPIO <span>↗</span></a><a class="ghost-cta" href="https://wa.me/5585994376332" target="_blank" rel="noopener">PEDIR PELO WHATSAPP</a></div><div class="hero-note"><span class="live-dot"></span> ARTESANAL • PARQUELÂNDIA • FORTALEZA</div></div><div class="hero-index">GBB <b>01</b> / 03</div></section>
 <section class="section" id="menu">
 <div class="section-head"><div><div class="eyebrow">CARDÁPIO OFICIAL</div><h2>Cardápio <span style="color:var(--green)">Bunker</span></h2><p class="muted">Folheie as quatro páginas do cardápio original.</p></div></div>
